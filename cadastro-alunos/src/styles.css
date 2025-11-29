@@ -1,9 +1,10 @@
-
-
+/* Importando fonte bonita */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+/* --- RESET & BASE --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-:host {
+body {
   display: block;
   min-height: 100vh;
   background-color: #f1f5f9;
@@ -12,9 +13,7 @@
   font-family: 'Inter', sans-serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-
+/* --- LAYOUT --- */
 .dashboard-container {
   max-width: 1100px;
   margin: 0 auto;
@@ -28,7 +27,7 @@
   min-height: 80vh;
 }
 
-
+/* --- HEADER --- */
 .dashboard-header {
   background-color: #ffffff;
   padding: 20px 30px;
@@ -52,6 +51,7 @@
 .dashboard-header h1 { font-size: 1.4rem; font-weight: 700; color: #0f172a; margin: 0; }
 .dashboard-header p { margin: 0; color: #64748b; font-size: 0.85rem; margin-top: 4px; }
 
+/* --- SELEÇÃO DE TURMA --- */
 .selecao-container { padding: 40px; text-align: center; }
 .selecao-container h2 { color: #334155; margin-bottom: 30px; font-size: 1.5rem; }
 
@@ -84,10 +84,10 @@
 .badge-codigo { background: #e2e8f0; color: #475569; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; }
 .card-footer { margin-top: 20px; font-size: 0.85rem; color: #94a3b8; }
 
-
+/* --- DASHBOARD --- */
 .dashboard-content { padding: 30px; }
 
-
+/* Abas */
 .tabs-container { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; }
 .tab-btn {
   padding: 10px 20px; background: transparent; border: none;
@@ -97,7 +97,7 @@
 .tab-btn:hover { background-color: #f1f5f9; color: #334155; }
 .tab-btn.active { background: #0f172a; color: white; }
 
-
+/* --- TABELAS --- */
 .card-table { border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; margin-bottom: 30px; }
 .table-responsive { width: 100%; overflow-x: auto; }
 
@@ -122,7 +122,7 @@ tbody tr:nth-child(even) { background-color: #f8fafc; }
 tbody tr:hover { background-color: #f1f5f9; }
 td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 
-
+/* --- ALUNO & BOTÃO --- */
 .aluno-profile { display: flex; align-items: center; gap: 12px; }
 .aluno-avatar {
   width: 36px; height: 36px; background-color: #cbd5e1; color: #475569;
@@ -140,7 +140,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 }
 .btn-link-boletim:hover { background-color: #2563eb; color: white; }
 
-
+/* --- INPUTS & BOTÕES --- */
 .td-input { text-align: center; padding: 8px; border-left: 1px solid #f1f5f9; }
 .td-input input {
   width: 60px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;
@@ -155,7 +155,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 }
 .btn-icon-save:hover { background-color: #0f172a; color: white; border-color: #0f172a; }
 
-
+/* Botão Faltas (Na Tabela) */
 .btn-faltas {
   background: white; border: 1px solid #cbd5e1; padding: 6px;
   border-radius: 4px; cursor: pointer; font-size: 0.8rem; color: #475569;
@@ -171,6 +171,11 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 .REPROVADO { background-color: #991b1b; color: white; }
 .EM_CURSO { background-color: #e2e8f0; color: #475569; }
 
+/* --- BOTÃO FAZER CHAMADA --- */
+.td-chamada {
+  text-align: right;
+  padding-right: 20px;
+}
 
 .btn-chamada {
   background-color: white; 
@@ -189,7 +194,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
   border-color: #94a3b8;
 }
 
-
+/* --- BADGE CHAMADA FEITA --- */
 .badge-chamada-feita {
   background-color: #dcfce7;
   color: #16a34a;
@@ -202,7 +207,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
   text-transform: uppercase;
 }
 
-
+/* --- MODAL (CALENDÁRIO DE FALTAS) --- */
 .modal-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 999;
@@ -215,6 +220,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
   width: 95%; max-width: 500px;
 }
 
+/* HEADER DO MODAL */
 .modal-header {
   display: flex; justify-content: space-between; align-items: center;
   border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px;
@@ -225,7 +231,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
   border-radius: 20px; font-size: 0.75rem; font-weight: 700;
 }
 
-
+/* GRID DE DIAS */
 .grid-dias {
   display: grid;
   grid-template-columns: repeat(5, 1fr); /* 5 dias por linha */
@@ -253,7 +259,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-
+/* Quando marcado como FALTA */
 .dia-item.faltou {
   background-color: #fee2e2;
   border-color: #ef4444;
@@ -264,7 +270,7 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 .dia-numero { font-size: 1.1rem; font-weight: 700; display: block; margin-bottom: 4px; }
 .dia-status { font-size: 0.7rem; text-transform: uppercase; }
 
-
+/* --- MODAL CHAMADA (Lista Vertical) --- */
 .chamada-list { 
   margin: 20px 0; max-height: 300px; overflow-y: auto; 
   border: 1px solid #e2e8f0; border-radius: 6px; 
@@ -276,13 +282,13 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 .chamada-item:last-child { border-bottom: none; }
 .chamada-item.faltou { background: #fee2e2; color: #991b1b; }
 
-
+/* RODAPÉ E BOTÕES */
 .modal-footer, .modal-actions {
   display: flex; justify-content: flex-end; align-items: center;
   border-top: 1px solid #eee; padding-top: 20px; margin-top: 10px; gap: 10px;
 }
 
-
+/* Botões Gerais */
 .btn-primary {
   background-color: #2563eb; color: white; border: none; padding: 10px 20px;
   border-radius: 6px; font-weight: 600; cursor: pointer;
@@ -295,13 +301,13 @@ td { padding: 12px 16px; vertical-align: middle; color: #334155; }
 }
 .btn-cancel:hover, .btn-close:hover { background: #f1f5f9; }
 
-
+/* Form Aula */
 .dashboard-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
 .form-row { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
 input.form-control { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; width: auto; flex: 1; }
 .full-width { flex: 2; }
 
-
+/* BOLETIM */
 .boletim-info { background: #f8fafc; padding: 15px; border: 1px solid #eee; border-radius: 6px; margin-bottom: 15px; }
 .boletim-table th { background: #f1f5f9; color: #475569; padding: 10px; text-align: center; font-size: 0.8rem; }
 .boletim-table td { padding: 10px; text-align: center; border-bottom: 1px solid #eee; }
@@ -314,10 +320,4 @@ input.form-control { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6p
   min-width: 120px;
   cursor: pointer;
   background-color: white;
-}
-
-
-.badge-bimestre {
-  background: #e0e7ff; color: #4338ca;
-  padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold;
 }
