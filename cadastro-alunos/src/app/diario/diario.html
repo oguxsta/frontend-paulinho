@@ -1,0 +1,173 @@
+<div class="dashboard-header">
+  <div class="header-left">
+    <div class="logo-icon">🎓</div>
+    <div>
+      <h1>Portal do Professor</h1>
+      <p *ngIf="disciplinaSelecionada">
+        <strong>Disciplina:</strong> {{ disciplinaSelecionada.descricao }}
+      </p>
+    </div>
+  </div>
+  <button (click)="voltar()" class="btn-cancel">⬅ Voltar</button>
+</div>
+
+<div class="dashboard-content" *ngIf="disciplinaSelecionada">
+  
+  <!-- MENU DE ABAS -->
+  <div class="tabs-container">
+    <button class="tab-btn" [class.active]="abaAtual === 'NOTAS'" (click)="abaAtual = 'NOTAS'">📊 Notas</button>
+    <button class="tab-btn" [class.active]="abaAtual === 'AULAS'" (click)="abaAtual = 'AULAS'">📅 Aulas</button>
+  </div>
+
+  <!-- TABELA DE NOTAS -->
+  <div *ngIf="abaAtual === 'NOTAS'" class="card-table">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Aluno</th>
+            <th colspan="2" class="th-group group-blue">1º Bimestre</th>
+            <th colspan="2" class="th-group group-orange">2º Bimestre</th>
+            <th rowspan="2" class="text-center">Média</th>
+            <th rowspan="2" class="text-center">Situação</th>
+            <th rowspan="2">Ação</th>
+          </tr>
+          <tr class="sub-header">
+            <th class="group-blue-sub text-center">Nota</th>
+            <th class="group-blue-sub text-center">Faltas</th>
+            <th class="group-orange-sub text-center">Nota</th>
+            <th class="group-orange-sub text-center">Faltas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of lancamentos">
+            <td>
+              <div class="aluno-info">
+                <span class="name">{{ l.aluno.nome }}</span>
+                <button (click)="verBoletim(l)" class="btn-link-boletim">📄 Ver Boletim</button>
+              </div>
+            </td>
+            <td class="td-input group-blue-bg">
+              <input type="number" [(ngModel)]="l.notas.bimestre1" (change)="calcularMedia(l)" placeholder="0.0">
+            </td>
+            <td class="td-input group-blue-bg">
+              <button class="btn-faltas" (click)="abrirFaltas(l, 'bimestre1')">
+                {{ contarFaltas(l.faltas.bimestre1) }} dias
+              </button>
+            </td>
+            <td class="td-input group-orange-bg">
+              <input type="number" [(ngModel)]="l.notas.bimestre2" (change)="calcularMedia(l)" placeholder="0.0">
+            </td>
+            <td class="td-input group-orange-bg">
+              <button class="btn-faltas" (click)="abrirFaltas(l, 'bimestre2')">
+                {{ contarFaltas(l.faltas.bimestre2) }} dias
+              </button>
+            </td>
+            <td class="text-center font-bold">
+              {{ l.mediaFinal ? (l.mediaFinal | number:'1.1-1') : '-' }}
+            </td>
+            <td class="text-center">
+              <span class="status-badge" [ngClass]="l.situacaoBackend || 'EM_CURSO'">
+                {{ (l.situacaoBackend || 'EM_CURSO').replace('_', ' ') }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button (click)="salvarLancamento(l)" class="btn-icon-save">💾</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ABA AULAS -->
+  <div *ngIf="abaAtual === 'AULAS'">
+    <div class="dashboard-card p-4">
+      <h3>Nova Aula</h3>
+      <div class="form-row">
+        <input type="date" [(ngModel)]="novaAula.data" class="form-control">
+        <select [(ngModel)]="novaAula.bimestre" class="form-control select-bimestre">
+          <option [ngValue]="1">1º Bimestre</option>
+          <option [ngValue]="2">2º Bimestre</option>
+        </select>
+        <input type="text" [(ngModel)]="novaAula.observacoes" placeholder="Conteúdo..." class="form-control full-width">
+        <button (click)="criarAula()" class="btn-primary">Criar</button>
+      </div>
+    </div>
+    <div class="card-table">
+      <table>
+        <thead><tr><th>Data</th><th>Bimestre</th><th>Conteúdo</th><th>Ação</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let aula of aulas">
+            <td>{{ aula.data | date:'dd/MM/yyyy' }}</td>
+            <td><span class="badge-bimestre">{{ aula.bimestre }}º Bim</span></td>
+            <td>{{ aula.observacoes }}</td>
+            <td class="td-chamada">
+              <button *ngIf="!aula.chamadaRealizada" (click)="iniciarChamada(aula)" class="btn-chamada">📝 Chamada</button>
+              <span *ngIf="aula.chamadaRealizada" class="badge-chamada-feita">✅ Feita</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAIS -->
+  
+  <!-- Modal Faltas -->
+  <div *ngIf="lancamentoEmEdicao && bimestreEmEdicao" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Faltas: {{ lancamentoEmEdicao.aluno.nome }}</h3>
+      </div>
+      <div class="grid-dias">
+        <div *ngFor="let f of lancamentoEmEdicao.faltas[bimestreEmEdicao]" 
+             class="dia-item" [class.faltou]="f.falta" (click)="f.falta = !f.falta">
+          <span class="dia-numero">{{ f.dia }}</span>
+          <span class="dia-status">{{ f.falta ? 'F' : 'P' }}</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button (click)="fecharEditorFaltas()" class="btn-primary">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Chamada -->
+  <div *ngIf="aulaSelecionadaParaChamada" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h3>Realizar Chamada</h3></div>
+      <div class="chamada-list">
+        <div *ngFor="let l of lancamentos" class="chamada-item" [class.faltou]="!l.presencaTemp">
+          <label>
+            <input type="checkbox" [(ngModel)]="l.presencaTemp"> {{ l.aluno.nome }}
+          </label>
+          <span class="status-text">{{ l.presencaTemp ? 'PRESENTE' : 'FALTOU' }}</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button (click)="aulaSelecionadaParaChamada = null" class="btn-cancel">Cancelar</button>
+        <button (click)="finalizarChamada()" class="btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Boletim -->
+  <div *ngIf="boletimSelecionado" class="modal-overlay" (click)="fecharBoletim()">
+    <div class="modal-content modal-lg" (click)="$event.stopPropagation()">
+      <h3>Boletim: {{ boletimSelecionado.nomeAluno }}</h3>
+      <table class="boletim-table mt-3">
+        <thead><tr><th>Disciplina</th><th>Média</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let d of boletimSelecionado.disciplinas">
+            <td>{{ d.disciplina }}</td>
+            <td>{{ d.mediaFinal || '-' }}</td>
+            <td>{{ d.situacao }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="modal-actions"><button (click)="fecharBoletim()" class="btn-primary">Fechar</button></div>
+    </div>
+  </div>
+
+</div>

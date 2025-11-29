@@ -1,0 +1,16 @@
+<div class="selecao-container">
+  <h2>Minhas Turmas</h2>
+  
+  <div class="grid-disciplinas">
+    <div *ngFor="let d of disciplinas" class="card-disciplina" (click)="abrirDiario(d.id)">
+      <div class="card-icon">📚</div>
+      <h3>{{ d.descricao }}</h3>
+      <span class="badge-codigo">{{ d.codigo }}</span>
+      <p class="card-footer">Prof. {{ d.professor.nome || '...' }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="disciplinas.length === 0" class="empty-state">
+    Nenhuma disciplina encontrada. Verifique se o Backend Java está rodando.
+  </div>
+</div>
